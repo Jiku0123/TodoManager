@@ -34,7 +34,9 @@ public:
 };
 
 int main() {
+    std::cout << "------------------" << '\n';
     std::cout << "Welcome to the TodoManager" << '\n';
+    std::cout << "------------------" << '\n';
 
     try {
         TodoManager todoManager;
@@ -62,7 +64,9 @@ int main() {
             } else if (command == "undone") {
                 todoManager.undone();
             } else if (command == "quit") {
+                std::cout << "------------------" << '\n';
                 std::cout << "Quit from TodoManager" << '\n';
+                std::cout << "------------------" << '\n';
                 return 0;
             } else {
                 continue;
@@ -107,7 +111,9 @@ void TodoManager::add() {
             return;
         }
         if (task.taskName.empty()) {
+            std::cout << "------------------" << '\n';
             std::cout << "You cannot set a blank task name" << '\n';
+            std::cout << "------------------" << '\n';
             continue;
         }
         std::cout << "Enter a task's description: ";
@@ -129,7 +135,9 @@ void TodoManager::add() {
                 doLoop = false;
                 break;
             } else {
+                std::cout << "------------------" << '\n';
                 std::cout << "Invalid input" << '\n';
+                std::cout << "------------------" << '\n';
                 continue;
             }
         }
@@ -140,7 +148,9 @@ void TodoManager::remove() {
     std::string selectId{};
     int id{};
     if (todoList.empty()) {
+        std::cout << "------------------" << '\n';
         std::cout << "No tasks" << '\n';
+        std::cout << "------------------" << '\n';
         return;
     }
 
@@ -154,7 +164,9 @@ void TodoManager::remove() {
         id = std::stoi(selectId);
         static_cast<void>(todoList.at(id));
     } catch (const std::exception&) {
+        std::cout << "------------------" << '\n';
         std::cout << "Invalid number" << '\n';
+        std::cout << "------------------" << '\n';
         return;
     }
 
@@ -173,7 +185,9 @@ void TodoManager::remove() {
         } else if (confirm == "n") {
             break;
         } else {
+            std::cout << "------------------" << '\n';
             std::cout << "Invalid input" << '\n';
+            std::cout << "------------------" << '\n';
             continue;
         }
     }
@@ -181,15 +195,19 @@ void TodoManager::remove() {
 
 void TodoManager::list() {
     if (todoList.empty()) {
+        std::cout << "------------------" << '\n';
         std::cout << "No tasks" << '\n';
+        std::cout << "------------------" << '\n';
         return;
     }
 
+    std::cout << "------------------" << '\n';
     for (std::size_t i = 0; i < todoList.size(); i++) {
         std::cout << i << ". " << "[" << (todoList.at(i).completion ? "x" : " ") << "]" << " "
                   << todoList.at(i).taskName << " : "
                   << (todoList.at(i).description.empty() ? "-" : todoList.at(i).description) << '\n';
     }
+    std::cout << "------------------" << '\n';
 }
 
 void TodoManager::done() {
@@ -213,13 +231,17 @@ void TodoManager::save() {
     if (!ofs) {
         throw std::runtime_error("Failed to save file: " + this->filePath);
     }
-    std::cout << "Saved successfully" << '\n' << '\n';
+    std::cout << "------------------" << '\n';
+    std::cout << "Saved successfully" << '\n';
+    std::cout << "------------------" << '\n';
 }
 
 void TodoManager::setCompletion(bool value) {
     std::string selectId{};
     if (todoList.empty()) {
+        std::cout << "------------------" << '\n';
         std::cout << "No tasks" << '\n';
+        std::cout << "------------------" << '\n';
         return;
     }
 
@@ -233,7 +255,9 @@ void TodoManager::setCompletion(bool value) {
         int id = std::stoi(selectId);
         todoList.at(id).completion = value;
     } catch (const std::exception&) {
+        std::cout << "------------------" << '\n';
         std::cout << "Invalid number" << '\n';
+        std::cout << "------------------" << '\n';
         return;
     }
     save();
