@@ -21,6 +21,7 @@ private:
     std::vector<Task> todoList;
     nlohmann::json json;
     std::string filePath = "data/data.json";
+    void setCompletion(bool value);
 
 public:
     TodoManager();
@@ -152,29 +153,11 @@ void TodoManager::list() {
 }
 
 void TodoManager::done() {
-    std::string selectId{};
-    if (todoList.empty()) {
-        std::cout << "No tasks" << '\n';
-        return;
-    }
-
-    list();
-    std::cout << "Select Id: ";
-    if (!(std::getline(std::cin, selectId))) {
-        return;
-    }
-
-    try {
-        int id = std::stoi(selectId);
-        todoList.at(id).completion = true;
-    } catch (const std::exception&) {
-        std::cout << "Invalid number" << '\n';
-        return;
-    }
-    save();
+    setCompletion(true);
 }
 
 void TodoManager::undone() {
+    setCompletion(false);
 }
 
 void TodoManager::save() {
@@ -191,4 +174,27 @@ void TodoManager::save() {
         throw std::runtime_error("Failed to save file: " + this->filePath);
     }
     std::cout << "Saved successfully" << '\n' << '\n';
+}
+
+void TodoManager::setCompletion(bool value) {
+    std::string selectId{};
+    if (todoList.empty()) {
+        std::cout << "No tasks" << '\n';
+        return;
+    }
+
+    list();
+    std::cout << "Select Id: ";
+    if (!(std::getline(std::cin, selectId))) {
+        return;
+    }
+
+    try {
+        int id = std::stoi(selectId);
+        todoList.at(id).completion = value;
+    } catch (const std::exception&) {
+        std::cout << "Invalid number" << '\n';
+        return;
+    }
+    save();
 }
