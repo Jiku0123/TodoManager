@@ -137,6 +137,46 @@ void TodoManager::add() {
 }
 
 void TodoManager::remove() {
+    std::string selectId{};
+    int id{};
+    if (todoList.empty()) {
+        std::cout << "No tasks" << '\n';
+        return;
+    }
+
+    list();
+    std::cout << "Select Id: ";
+    if (!(std::getline(std::cin, selectId))) {
+        return;
+    }
+
+    try {
+        id = std::stoi(selectId);
+        static_cast<void>(todoList.at(id));
+    } catch (const std::exception&) {
+        std::cout << "Invalid number" << '\n';
+        return;
+    }
+
+    while (1) {
+        std::string confirm{};
+        std::cout << "Confirm: y/n ";
+
+        if (!(std::getline(std::cin, confirm))) {
+            return;
+        }
+
+        if (confirm == "y") {
+            this->todoList.erase(todoList.begin() + id);
+            save();
+            break;
+        } else if (confirm == "n") {
+            break;
+        } else {
+            std::cout << "Invalid input" << '\n';
+            continue;
+        }
+    }
 }
 
 void TodoManager::list() {

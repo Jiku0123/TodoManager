@@ -3,7 +3,7 @@
         {
             "taskName": "taskName",
             "description":"description(Can empty)",
-            "dueDate":"yyyy-mm-dd"
+            "completion": false
         }
     ]
 }
