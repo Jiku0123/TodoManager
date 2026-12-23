@@ -135,6 +135,16 @@ void TodoManager::remove() {
 }
 
 void TodoManager::list() {
+    if (todoList.empty()) {
+        std::cout << "No tasks" << '\n';
+        return;
+    }
+
+    for (std::size_t i = 0; i < todoList.size(); i++) {
+        std::cout << i << ". " << "[" << (todoList.at(i).completion ? "x" : " ") << "]" << " "
+                  << todoList.at(i).taskName << " : "
+                  << (todoList.at(i).description.empty() ? "-" : todoList.at(i).description) << '\n';
+    }
 }
 
 void TodoManager::done() {
