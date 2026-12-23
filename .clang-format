@@ -1,0 +1,34 @@
+# Includes
+SortIncludes: CaseSensitive
+
+# Short statements
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortFunctionsOnASingleLine: None
+AllowShortLoopsOnASingleLine: false
+
+# Access modifiers
+AccessModifierOffset: -4
+
+# Empty lines
+MaxEmptyLinesToKeep: 1
+
+# C++ standard
+Standard: c++20
+
+# Braces
+BreakBeforeBraces: Attach
+
+BasedOnStyle: LLVM
+
+# Indentation
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+
+# Pointers and reference
+PointerAlignment: Left
+ReferenceAlignment: Left
+DerivePointerAlignment: false
+
+# Line Length
+ColumnLimit: 120
