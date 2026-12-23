@@ -20,6 +20,7 @@ class TodoManager {
 private:
     std::vector<Task> todoList;
     nlohmann::json json;
+    std::string filePath = "data/data.json";
 
 public:
     TodoManager();
@@ -71,29 +72,62 @@ int main() {
 }
 
 TodoManager::TodoManager() {
-    std::string filePath = "data/data.json";
-    if (!std::filesystem::exists(filePath)) {
+    if (!std::filesystem::exists(this->filePath)) {
         std::filesystem::create_directories("data");
         std::ofstream ofs;
         nlohmann::json initJson;
         initJson["taskList"] = nlohmann::json::array();
-        ofs.open(filePath);
+        ofs.open(this->filePath);
         if (!ofs) {
-            throw std::runtime_error("Failed to create file: " + filePath);
+            throw std::runtime_error("Failed to create file: " + this->filePath);
         }
         ofs << std::setw(4) << initJson;
         ofs.close();
     }
     std::ifstream ifs;
-    ifs.open(filePath);
+    ifs.open(this->filePath);
     if (!ifs) {
-        throw std::runtime_error("Failed to open file for reading: " + filePath);
+        throw std::runtime_error("Failed to open file for reading: " + this->filePath);
     }
     ifs >> json;
     this->todoList = this->json.at("taskList").get<std::vector<Task>>();
 }
 
 void TodoManager::add() {
+    Task task;
+    bool doLoop = true;
+    while (doLoop) {
+        std::cout << "Enter a task name: ";
+        if (!(std::getline(std::cin, task.taskName))) {
+            return;
+        }
+        if (task.taskName.empty()) {
+            continue;
+        }
+        std::cout << "Enter a task's description: ";
+        std::getline(std::cin, task.description);
+        while (1) {
+            std::string confirm{};
+            std::cout << "Confirm: y/n ";
+
+            if (!(std::getline(std::cin, confirm))) {
+                return;
+            }
+
+            if (confirm == "y") {
+                this->todoList.push_back(task);
+                doLoop = false;
+                save();
+                break;
+            } else if (confirm == "n") {
+                doLoop = false;
+                break;
+            } else {
+                std::cout << "Invalid input" << '\n';
+                continue;
+            }
+        }
+    }
 }
 
 void TodoManager::remove() {
