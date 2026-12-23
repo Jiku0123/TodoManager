@@ -28,6 +28,7 @@ public:
     void remove();
     void list();
     void done();
+    void undone();
     void save();
 };
 
@@ -42,6 +43,7 @@ int main() {
             std::cout << "remove: Remove a task" << '\n';
             std::cout << "list: Show task list" << '\n';
             std::cout << "done: Mark as complete" << '\n';
+            std::cout << "undone: Unmark as complete" << '\n';
             std::cout << "quit: Quit from this program" << '\n';
             std::cout << "Select Control: ";
             if (!(std::cin >> command)) {
@@ -56,6 +58,8 @@ int main() {
                 todoManager.list();
             } else if (command == "done") {
                 todoManager.done();
+            } else if (command == "undone") {
+                todoManager.undone();
             } else if (command == "quit") {
                 std::cout << "Quit from TodoManager" << '\n';
                 return 0;
@@ -148,6 +152,29 @@ void TodoManager::list() {
 }
 
 void TodoManager::done() {
+    std::string selectId{};
+    if (todoList.empty()) {
+        std::cout << "No tasks" << '\n';
+        return;
+    }
+
+    list();
+    std::cout << "Select Id: ";
+    if (!(std::getline(std::cin, selectId))) {
+        return;
+    }
+
+    try {
+        int id = std::stoi(selectId);
+        todoList.at(id).completion = true;
+    } catch (const std::exception&) {
+        std::cout << "Invalid number" << '\n';
+        return;
+    }
+    save();
+}
+
+void TodoManager::undone() {
 }
 
 void TodoManager::save() {
