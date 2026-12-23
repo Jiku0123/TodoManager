@@ -102,6 +102,7 @@ void TodoManager::add() {
             return;
         }
         if (task.taskName.empty()) {
+            std::cout << "You cannot set a blank task name" << '\n';
             continue;
         }
         std::cout << "Enter a task's description: ";
@@ -140,4 +141,17 @@ void TodoManager::done() {
 }
 
 void TodoManager::save() {
+    std::ofstream ofs;
+    nlohmann::json saveJson;
+    saveJson["taskList"] = this->todoList;
+    ofs.open(this->filePath);
+    if (!ofs) {
+        throw std::runtime_error("Failed to open file for writing: " + this->filePath);
+    }
+    ofs << std::setw(4) << saveJson;
+    ofs.close();
+    if (!ofs) {
+        throw std::runtime_error("Failed to save file: " + this->filePath);
+    }
+    std::cout << "Saved successfully" << '\n' << '\n';
 }
